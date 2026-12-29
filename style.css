@@ -6,3 +6,4 @@
 .report{display:grid;gap:8px;justify-items:center;text-align:center}.report .nums{justify-content:center}.note{color:var(--soft);font-size:15px;margin-top:20px;max-width:72em}
 @media(hover:none){.keys{display:none}}
 @media(max-width:560px){.row{grid-template-columns:1fr 42px 62px 42px;padding:5px 6px 5px 10px;gap:5px}.row .all{display:none}.amt{font-size:19px}.nm small{font-size:13px}.nm b{font-size:16px}.keys{display:none}#play{min-height:0}#stage{min-height:120px}.desk{max-height:74%}.nums b{font-size:23px}}
+.btn.alt.yes:hover{background:#1d7a3d}.btn.alt.no:hover{background:var(--red)}
