@@ -37,7 +37,7 @@ function stop() { if (G) { clearInterval(G.timer); (G.later || []).forEach(clear
 /* a timer that dies with the round it belongs to */
 function later(ms, f) { const g = G; if (!g) return; (g.later ??= []).push(setTimeout(() => { if (G === g) f(); }, ms)); }
 function renderHome() {
-  stop(); play.hidden = true; play.innerHTML = ''; home.hidden = false; const n = nextUndone(), count = SITE.eps.filter((_, i) => isDone(i)).length;
+  stop(); play.className = ''; play.hidden = true; play.innerHTML = ''; home.hidden = false; const n = nextUndone(), count = SITE.eps.filter((_, i) => isDone(i)).length;
   home.innerHTML = `<header class="hero stage" style="--d:.1;--p:.5;background:${SITE.wall}"><div class="hero-in"><div class="pitch"><h1>${SITE.title}</h1><p>${SITE.pitch}</p><div class="acts"><button class="btn big" id="go">${onward()[0]} <kbd>Enter</kbd></button></div></div><div class="art">${sceneSVG(SITE.hero(), '0 0 560 380', 330)}</div></div></header>
   <main><h2>${SITE.head}</h2><p class="sub">${count ? `ผ่านแล้ว ${count} จาก ${SITE.eps.length}` : SITE.sub}</p>
   <div class="eps">${SITE.eps.map((e, i) => `<button class="ep ${i === n ? 'next' : ''}" data-i="${i}"><div class="thumb stage" style="--d:.1;--p:.5;background:${e.wall}">${sceneSVG(e.art())}${isDone(i) ? `<span class="tag g${save.done[i]}">${TAGS[save.done[i]]}</span>` : `<span class="tag">${SITE.unit}ที่ ${i + 1}</span>`}</div><div class="in"><h3>${e.name}</h3><p>${e.sub}</p></div></button>`).join('')}</div>${SITE.more ? SITE.more() : ''}</main>
