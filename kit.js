@@ -51,7 +51,7 @@ function openPlay(title, wall, art, desk) {
   $('#back').onclick = renderHome; const lab = () => ($('#snd').textContent = save.sound ? 'ปิดเสียง' : 'เปิดเสียง'); lab(); $('#snd').onclick = (e) => { save.sound = !save.sound; store(); lab(); e.target.blur(); }; fit(); wake(play);
 }
 /* short wide stages show the whole scene; narrow ones close in on the middle, a little to the left */
-function fit() { const s = $('#stage'), v = s && $('svg', s); if (!v) return; const wide = s.clientWidth / s.clientHeight; v.setAttribute('viewBox', wide < 1.75 ? SITE.narrow || '150 0 570 330' : wide < 2.2 ? '0 0 880 330' : '0 0 1000 330'); v.setAttribute('preserveAspectRatio', `xMidYMax ${wide > 3 || wide < 1.75 ? 'meet' : 'slice'}`); }
+function fit() { if (SITE.ownFit) return; const s = $('#stage'), v = s && $('svg', s); if (!v) return; const wide = s.clientWidth / s.clientHeight; v.setAttribute('viewBox', wide < 1.75 ? SITE.narrow || '150 0 570 330' : wide < 2.2 ? '0 0 880 330' : '0 0 1000 330'); v.setAttribute('preserveAspectRatio', `xMidYMax ${wide > 3 || wide < 1.75 ? 'meet' : 'slice'}`); }
 new ResizeObserver(() => fit()).observe(play);
 const mood = (d) => $('#stage')?.style.setProperty('--d', clamp(d, 0, 1).toFixed(2));
 const prog = (p) => { const i = $('.prog i'); if (i) i.style.width = p * 100 + '%'; };
